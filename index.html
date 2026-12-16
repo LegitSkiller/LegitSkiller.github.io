@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>LegitSkiller</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'><rect width='10' height='10'/></svg>">
 <meta name="claude:search" content="Perfil de LegitSkiller ao estilo guns.lol, com ícones que ligam às redes e um relógio de Portugal. Fundo preto com brilho vermelho.">
 <link href="https://fonts.googleapis.com/css2?family=Metal+Mania&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -60,7 +61,7 @@ async function discord(){
     const u=d.discord_user;
     if(u.avatar){
       const url=`https://cdn.discordapp.com/avatars/${ID}/${u.avatar}.${u.avatar.startsWith("a_")?"gif":"png"}?size=256`;
-      if(url!==foto){ foto=url; const i=new Image(); i.alt=""; i.src=url; document.querySelector(".av").replaceChildren(i); }
+      if(url!==foto){ foto=url;  const i=new Image(); i.alt=""; i.src=url; document.querySelector(".av").replaceChildren(i); }
     }
     const dec=u.avatar_decoration_data;
     $("deco").hidden=!dec;
