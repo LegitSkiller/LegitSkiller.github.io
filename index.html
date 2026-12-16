@@ -11,7 +11,7 @@
 :root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px 16px;font:16px/1.5 Figtree,system-ui,sans-serif;color:#fff;background:#000}
-main{width:min(420px,100%);border:1px solid #2a2a2a;border-radius:28px;padding:32px 20px;text-align:center;transition:transform .15s}
+main{width:min(420px,100%);position:relative;border-radius:36px;padding:32px 20px;text-align:center;transition:transform .15s}
 .av{width:112px;height:112px;margin:auto;border-radius:50%;display:grid;place-items:center;font-size:54px;border:2px solid #ff1f2d;box-shadow:0 0 18px 4px #ff1f2d,0 0 48px 10px #ff1f2d77}
 h1{font:400 2.6rem "Metal Mania",Impact,fantasy;margin:28px 0 4px;overflow-wrap:anywhere}
 p{color:#aaa;min-height:1.5em;margin:0}
@@ -29,6 +29,13 @@ a[aria-label="CSM"] img{width:52px;height:52px}
 #views{width:40px;height:20px;object-fit:none;object-position:right;filter:contrast(1.5)}
 #chave{font-size:13px;overflow-wrap:anywhere;margin-bottom:12px}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+main::before,main::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;pointer-events:none;
+background:conic-gradient(from var(--ang),transparent 0 30%,#ff1f2d 48%,transparent 50% 80%,#fff 98%,transparent);
+-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+animation:volta 6s linear infinite}
+main::after{filter:blur(7px);opacity:.8}
+@keyframes volta{to{--ang:360deg}}
 </style>
 </head>
 <body>
