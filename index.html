@@ -104,7 +104,7 @@ body{display:block;height:100vh;height:100dvh;min-height:0;overflow:hidden;paddi
     <h2>Already</h2>
     <p class="artista">Kodak Black</p>
     <input id="barraMusica" type="range" min="0" max="100" value="0" step="0.1" aria-label="Progresso da música">
-    <div class="tempos"><span id="tempoAtual">00:00</span><span id="tempoTotal">--:--</span></div>
+    <div class="tempos"><span id="tempoAtual">01:23</span><span id="tempoTotal">--:--</span></div>
     <div class="botoes">
       <button id="curtir" type="button" aria-label="Gostar"><svg viewBox="0 0 24 24"><path d="M12 21s-8.5-5.3-8.5-11.2A4.8 4.8 0 0 1 12 7a4.8 4.8 0 0 1 8.5 2.8C20.5 15.7 12 21 12 21z" fill-opacity=".0" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
       <button id="anterior" type="button" aria-label="Recomeçar"><svg viewBox="0 0 24 24"><path d="M20 5.2v13.6a1 1 0 0 1-1.6.8l-8-6.8a1 1 0 0 1 0-1.6l8-6.8a1 1 0 0 1 1.6.8z"/><path d="M13 5.2v13.6a1 1 0 0 1-1.6.8l-8-6.8a1 1 0 0 1 0-1.6l8-6.8a1 1 0 0 1 1.6.8z"/></svg></button>
@@ -216,7 +216,7 @@ document.querySelector(".moldura").addEventListener("click",()=>{
 <script>
 const pags=[document.getElementById("inicio"),document.getElementById("sobre")];
 let atual=0, preso=0, toqueY=null;
-const VIDEO_ID="51CHxyGkHr0", INICIO_MUSICA=82;
+const VIDEO_ID="51CHxyGkHr0", INICIO_MUSICA=83;
 let ytPlayer=null, ytReady=false, musicaIniciada=false, duracaoRestante=0, arrastando=false;
 const $mus=id=>document.getElementById(id);
 const formatarTempo=seg=>{seg=Math.max(0,Math.floor(seg||0));return String(Math.floor(seg/60)).padStart(2,"0")+":"+String(seg%60).padStart(2,"0")};
@@ -237,14 +237,15 @@ function armarToque(){
 }
 function atualizarPlayer(){
   if(!ytReady)return;
-  const atualReal=ytPlayer.getCurrentTime()||INICIO_MUSICA;
-  const decorrido=Math.max(0,atualReal-INICIO_MUSICA);
   const dur=ytPlayer.getDuration()||0;
-  duracaoRestante=Math.max(0,dur-INICIO_MUSICA);
-  $mus("tempoAtual").textContent=formatarTempo(decorrido);
-  $mus("tempoTotal").textContent=formatarTempo(duracaoRestante);
+  duracaoRestante=dur;
+  const atual=musicaIniciada?(ytPlayer.getCurrentTime()||INICIO_MUSICA):INICIO_MUSICA;
   const b=$mus("barraMusica");
-  if(!arrastando&&duracaoRestante>0){ b.value=Math.min(100,decorrido/duracaoRestante*100); b.style.setProperty("--p",b.value+"%"); }
+  if(!arrastando){
+    $mus("tempoAtual").textContent=formatarTempo(atual);
+    if(dur>0){ b.value=Math.min(100,atual/dur*100); b.style.setProperty("--p",b.value+"%"); }
+  }
+  if(dur>0) $mus("tempoTotal").textContent=formatarTempo(dur);
   const on=ytPlayer.getPlayerState()===1;
   $mus("playMusic").innerHTML=on?ICO.pausa:ICO.play;
   $mus("playMusic").setAttribute("aria-label",on?"Pausar música":"Reproduzir música");
@@ -265,7 +266,7 @@ $mus("proximo").onclick=()=>{ if(ytReady) ytPlayer.seekTo(Math.min(ytPlayer.getC
 $mus("curtir").onclick=e=>e.currentTarget.classList.toggle("on");
 $mus("somBtn").onclick=()=>{ if(!ytReady) return; ytPlayer.isMuted()?ytPlayer.unMute():ytPlayer.mute(); atualizarPlayer(); };
 $mus("barraMusica").addEventListener("input",e=>{arrastando=true;e.target.style.setProperty("--p",e.target.value+"%");if(duracaoRestante)$mus("tempoAtual").textContent=formatarTempo(Number(e.target.value)/100*duracaoRestante);});
-$mus("barraMusica").addEventListener("change",e=>{if(ytReady&&duracaoRestante)ytPlayer.seekTo(INICIO_MUSICA+Number(e.target.value)/100*duracaoRestante,true);arrastando=false;});
+$mus("barraMusica").addEventListener("change",e=>{if(ytReady&&duracaoRestante)ytPlayer.seekTo(Number(e.target.value)/100*duracaoRestante,true);arrastando=false;});
 function ir(n){
   if(n===atual||n<0||n>1||Date.now()<preso) return;
   atual=n; preso=Date.now()+900;
